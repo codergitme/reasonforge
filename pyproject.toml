@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reasonforge"
+version = "0.1.0"
+description = "Dual-axis test-time compute Transformer (latent recurrent depth + explicit CoT/RL)."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.1",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+train = [
+    "transformers>=4.40",
+    "datasets>=2.18",
+    "tokenizers>=0.15",
+    "numpy>=1.24",
+    "tqdm>=4.66",
+]
+bench = [
+    "transformers>=4.40",
+    "numpy>=1.24",
+    "tqdm>=4.66",
+    "rich>=13.0",
+]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.4",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

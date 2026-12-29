@@ -1,0 +1,38 @@
+# ReasonForge tiny preset — CPU smoke testing & unit tests
+preset_name: tiny
+
+model:
+  d_model: 256
+  n_prelude: 1
+  n_core: 2
+  n_coda: 1
+  n_heads: 4
+  n_kv_heads: 2
+  d_ff: 768
+  vocab_size: 4096
+  max_seq_len: 512
+  rope_theta: 50000.0
+  rms_norm_eps: 1.0e-6
+  logit_softcap: 30.0
+  tie_embeddings: true
+  use_value_residual: true
+  dropout: 0.0
+  default_loops: 2
+  max_loops: 8
+  tbptt_loops: 2
+  use_adaptive_halt: true
+  halt_kl_weight: 0.01
+
+training:
+  hardware: "CPU"
+  precision: "fp32"
+  optimizer: "adamw"
+  lr_adamw: 1.0e-3
+  betas: [0.9, 0.95]
+  weight_decay: 0.05
+  schedule: "wsd"
+  warmup_frac: 0.10
+  stable_frac: 0.70
+  decay_frac: 0.20
+  global_batch_tokens: 8192
+  grad_clip: 1.0

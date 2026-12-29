@@ -1,0 +1,43 @@
+# ReasonForge base preset — 1xH100 80GB (<10h budget: 3.4B–8.1B tokens BF16, ~8–15B FP8)
+preset_name: base
+
+model:
+  d_model: 1280
+  n_prelude: 4
+  n_core: 8
+  n_coda: 4
+  n_heads: 20
+  n_kv_heads: 4
+  d_ff: 3840
+  vocab_size: 49152
+  max_seq_len: 2048
+  rope_theta: 50000.0
+  rms_norm_eps: 1.0e-6
+  logit_softcap: 30.0
+  tie_embeddings: true
+  use_value_residual: true
+  dropout: 0.0
+  default_loops: 3
+  max_loops: 16
+  tbptt_loops: 2
+  use_adaptive_halt: true
+  halt_kl_weight: 0.01
+
+training:
+  hardware: "1xH100-80GB"
+  precision: "bf16"
+  optimizer: "muon_adamw"
+  lr_muon: 0.02
+  muon_momentum: 0.95
+  muon_weight_decay: 0.01
+  ns_steps: 5
+  lr_adamw: 1.5e-3
+  betas: [0.9, 0.95]
+  weight_decay: 0.01
+  schedule: "wsd"
+  warmup_frac: 0.03
+  stable_frac: 0.82
+  decay_frac: 0.15
+  global_batch_tokens: 524288
+  grad_clip: 1.0
+  target_tokens_10h: "4.5B-8.0B"

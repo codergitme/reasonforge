@@ -1,0 +1,160 @@
+{
+  "timestamp": "2026-12-29T11:03:43Z",
+  "environment": {
+    "platform": "Linux-6.18.65-x86_64-with-glibc2.39",
+    "python": "3.12.16",
+    "cpu_count": 4,
+    "torch_version": "2.16.0+cpu",
+    "cuda_available": false,
+    "device": "cpu",
+    "dtype": "float32"
+  },
+  "config": {
+    "mode": "fast_cpu",
+    "prefill_len": 64,
+    "decode_tokens": 24,
+    "task_max_new_tokens": 32,
+    "n_tasks": 3,
+    "loops": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "think_budgets": [
+      0,
+      16
+    ],
+    "best_of_n": [
+      1,
+      2
+    ]
+  },
+  "models": [
+    {
+      "name": "ReasonForge-tiny",
+      "family": "reasonforge",
+      "source_mode": "fresh_init",
+      "status": "ok",
+      "device": "cpu",
+      "dtype": "float32",
+      "unique_params": 4330500,
+      "effective_params": 5905670,
+      "default_loops": 2,
+      "active_flops_per_tok": 35434020.0,
+      "prefill_tok_per_s": 1298.2,
+      "decode_tok_per_s": 10.1,
+      "decode_latency_ms_per_tok": 99.01,
+      "peak_memory_mb": 312.3,
+      "val_nll": 8.4392,
+      "val_ppl": 4624.91,
+      "tasks": {
+        "n_tasks": 3,
+        "n_samples": 1,
+        "pass_at_k": {
+          "pass@1": 0.0
+        },
+        "code_pass1": 0.0,
+        "math_em": 0.0,
+        "logic_em": 0.0,
+        "format_compliance": 0.0
+      },
+      "axis_a": [
+        {
+          "num_loops": 1,
+          "effective_params": 4330500,
+          "active_flops_per_tok": 25983000.0,
+          "nll": 8.4459,
+          "ppl": 4655.86,
+          "val_tokens": 378,
+          "prefill_len": 64,
+          "decode_tokens": 24,
+          "prefill_tok_per_s": 2239.1,
+          "decode_tok_per_s": 48.0,
+          "decode_latency_ms_per_tok": 20.81,
+          "peak_memory_mb": 312.1
+        },
+        {
+          "num_loops": 2,
+          "effective_params": 5905670,
+          "active_flops_per_tok": 35434020.0,
+          "nll": 8.4392,
+          "ppl": 4624.91,
+          "val_tokens": 378,
+          "prefill_len": 64,
+          "decode_tokens": 24,
+          "prefill_tok_per_s": 1298.2,
+          "decode_tok_per_s": 10.1,
+          "decode_latency_ms_per_tok": 99.01,
+          "peak_memory_mb": 312.3
+        },
+        {
+          "num_loops": 4,
+          "effective_params": 9056010,
+          "active_flops_per_tok": 54336060.0,
+          "nll": 8.4503,
+          "ppl": 4676.63,
+          "val_tokens": 378,
+          "prefill_len": 64,
+          "decode_tokens": 24,
+          "prefill_tok_per_s": 82.6,
+          "decode_tok_per_s": 2.1,
+          "decode_latency_ms_per_tok": 468.86,
+          "peak_memory_mb": 312.3
+        },
+        {
+          "num_loops": 8,
+          "effective_params": 15356690,
+          "active_flops_per_tok": 92140140.0,
+          "nll": 8.4598,
+          "ppl": 4721.26,
+          "val_tokens": 378,
+          "prefill_len": 64,
+          "decode_tokens": 24,
+          "prefill_tok_per_s": 218.3,
+          "decode_tok_per_s": 1.9,
+          "decode_latency_ms_per_tok": 514.62,
+          "peak_memory_mb": 312.3
+        }
+      ],
+      "axis_b": [
+        {
+          "max_think_tokens": 0,
+          "best_of_n": 1,
+          "num_loops": 2,
+          "tasks": 2,
+          "accuracy": 0.0,
+          "total_gen_tokens": 24,
+          "wall_time_s": 38.891
+        },
+        {
+          "max_think_tokens": 0,
+          "best_of_n": 2,
+          "num_loops": 2,
+          "tasks": 2,
+          "accuracy": 0.0,
+          "total_gen_tokens": 40,
+          "wall_time_s": 16.464
+        },
+        {
+          "max_think_tokens": 16,
+          "best_of_n": 1,
+          "num_loops": 2,
+          "tasks": 2,
+          "accuracy": 0.0,
+          "total_gen_tokens": 26,
+          "wall_time_s": 2.199
+        },
+        {
+          "max_think_tokens": 16,
+          "best_of_n": 2,
+          "num_loops": 2,
+          "tasks": 2,
+          "accuracy": 0.0,
+          "total_gen_tokens": 39,
+          "wall_time_s": 4.366
+        }
+      ]
+    }
+  ]
+}
